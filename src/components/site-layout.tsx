@@ -18,12 +18,12 @@ export const NAV: NavItem[] = [
     ],
   },
   {
-    to: "/free-education",
+    to: "/education",
     label: "Education",
     children: [
-      { to: "/free-education/what-is-forex", label: "What is Forex" },
-      { to: "/free-education/learning-to-trade", label: "Learning To Trade" },
-      { to: "/free-education/why-trade", label: "Why Trade" },
+      { to: "/education/what-is-forex", label: "What is Forex" },
+      { to: "/education/learning-to-trade", label: "Learning To Trade" },
+      { to: "/education/why-trade", label: "Why Trade" },
     ],
   },
   { to: "/my-channel", label: "My Channel" },

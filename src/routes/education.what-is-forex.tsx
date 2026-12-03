@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Prose, meta } from "@/components/site-layout";
 
-export const Route = createFileRoute("/free-education/what-is-forex")({
+export const Route = createFileRoute("/education/what-is-forex")({
   head: () => meta("What is Forex", "A beginner-friendly explanation of the foreign exchange market."),
   component: () => (
     <>
-      <PageHero eyebrow="Free Education · Lesson 1" title="What is Forex?" intro="Forex — foreign exchange — is the global market where currencies are bought and sold." />
+      <PageHero eyebrow="Education · Lesson 1" title="What is Forex?" intro="Forex — foreign exchange — is the global market where currencies are bought and sold." />
       <Prose sections={[
         { h: "The biggest market in the world", p: ["Over 7 trillion US dollars changes hands every day. Banks, businesses, governments and individual traders all take part, 24 hours a day, five days a week."] },
         { h: "Currency pairs", p: ["Currencies trade in pairs, like EUR/USD. If you think the euro will rise against the dollar you buy; if you think it will fall you sell."] },

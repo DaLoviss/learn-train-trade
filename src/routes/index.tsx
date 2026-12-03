@@ -22,7 +22,7 @@ function Index() {
             A place to learn trading techniques and principles from my own experience — plus the best free resources on the internet, all in one spot.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link to="/free-education" className="rounded-full bg-gold px-8 py-3 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-glow transition hover:scale-105">Start learning</Link>
+            <Link to="/education" className="rounded-full bg-gold px-8 py-3 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-glow transition hover:scale-105">Start learning</Link>
             <Link to="/my-channel" className="rounded-full border border-primary px-8 py-3 text-sm font-bold uppercase tracking-widest text-primary transition hover:bg-primary hover:text-primary-foreground">Watch my channel</Link>
           </div>
         </div>
@@ -33,8 +33,8 @@ function Index() {
       </section>
       <CardGrid
         items={[
-          { tag: "01 · Learn", title: "Understand the market", text: "Start with the basics: what forex is, how currency pairs move and who moves them.", to: "/free-education/what-is-forex" },
-          { tag: "02 · Train", title: "Build your skills", text: "Practise strategy, risk management and discipline on a demo account before risking real money.", to: "/free-education/learning-to-trade" },
+          { tag: "01 · Learn", title: "Understand the market", text: "Start with the basics: what forex is, how currency pairs move and who moves them.", to: "/education/what-is-forex" },
+          { tag: "02 · Train", title: "Build your skills", text: "Practise strategy, risk management and discipline on a demo account before risking real money.", to: "/education/learning-to-trade" },
           { tag: "03 · Trade", title: "Trade with a plan", text: "Use proven tools, follow the news and explore funded accounts with prop firms.", to: "/resources" },
         ]}
       />

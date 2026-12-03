@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Prose, meta } from "@/components/site-layout";
 
-export const Route = createFileRoute("/free-education/learning-to-trade")({
+export const Route = createFileRoute("/education/learning-to-trade")({
   head: () => meta("Learning To Trade", "A practical step-by-step path to learning forex trading."),
   component: () => (
     <>
-      <PageHero eyebrow="Free Education · Lesson 2" title="Learning To Trade" intro="There are no shortcuts — but there is a clear path. Here's the one I recommend." />
+      <PageHero eyebrow="Education · Lesson 2" title="Learning To Trade" intro="There are no shortcuts — but there is a clear path. Here's the one I recommend." />
       <Prose sections={[
         { h: "1. Learn the basics", p: ["Understand pairs, pips, lots, leverage and how to read a candlestick chart. Free courses like BabyPips School of Pipsology are a great start."] },
         { h: "2. Pick one strategy", p: ["Price action, support and resistance, trend following — choose one approach and master it before adding more."] },

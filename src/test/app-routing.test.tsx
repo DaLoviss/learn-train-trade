@@ -24,4 +24,22 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("serves the education landing page at /education", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/education").at(-1)?.routeId).toBe("/education/");
+  });
+
+  it("serves each lesson under /education", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/education/what-is-forex").at(-1)?.routeId).toBe("/education/what-is-forex");
+    expect(router.matchRoutes("/education/learning-to-trade").at(-1)?.routeId).toBe("/education/learning-to-trade");
+    expect(router.matchRoutes("/education/why-trade").at(-1)?.routeId).toBe("/education/why-trade");
+  });
+
+  it("keeps the old /free-education addresses matched instead of showing 404", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/free-education").at(-1)?.routeId).toBe("/free-education/$");
+    expect(router.matchRoutes("/free-education/what-is-forex").at(-1)?.routeId).toBe("/free-education/$");
+  });
 });

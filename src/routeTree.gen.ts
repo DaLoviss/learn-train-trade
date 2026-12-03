@@ -10,13 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EducationRouteImport } from './routes/education'
 import { Route as FreeEducationRouteImport } from './routes/free-education'
 import { Route as MyChannelRouteImport } from './routes/my-channel'
 import { Route as ResourcesRouteImport } from './routes/resources'
-import { Route as FreeEducationIndexRouteImport } from './routes/free-education.index'
-import { Route as FreeEducationLearningToTradeRouteImport } from './routes/free-education.learning-to-trade'
-import { Route as FreeEducationWhatIsForexRouteImport } from './routes/free-education.what-is-forex'
-import { Route as FreeEducationWhyTradeRouteImport } from './routes/free-education.why-trade'
+import { Route as EducationIndexRouteImport } from './routes/education.index'
+import { Route as EducationLearningToTradeRouteImport } from './routes/education.learning-to-trade'
+import { Route as EducationWhatIsForexRouteImport } from './routes/education.what-is-forex'
+import { Route as EducationWhyTradeRouteImport } from './routes/education.why-trade'
+import { Route as FreeEducationSplatRouteImport } from './routes/free-education.$'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesEconomicCalendarRouteImport } from './routes/resources.economic-calendar'
 import { Route as ResourcesInstrumentsRouteImport } from './routes/resources.instruments'
@@ -27,6 +29,11 @@ import { Route as ResourcesTradingToolsRouteImport } from './routes/resources.tr
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducationRoute = EducationRouteImport.update({
+  id: '/education',
+  path: '/education',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreeEducationRoute = FreeEducationRouteImport.update({
@@ -44,26 +51,30 @@ const ResourcesRoute = ResourcesRouteImport.update({
   path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FreeEducationIndexRoute = FreeEducationIndexRouteImport.update({
+const EducationIndexRoute = EducationIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => FreeEducationRoute,
+  getParentRoute: () => EducationRoute,
 } as any)
-const FreeEducationLearningToTradeRoute =
-  FreeEducationLearningToTradeRouteImport.update({
+const EducationLearningToTradeRoute =
+  EducationLearningToTradeRouteImport.update({
     id: '/learning-to-trade',
     path: '/learning-to-trade',
-    getParentRoute: () => FreeEducationRoute,
+    getParentRoute: () => EducationRoute,
   } as any)
-const FreeEducationWhatIsForexRoute =
-  FreeEducationWhatIsForexRouteImport.update({
-    id: '/what-is-forex',
-    path: '/what-is-forex',
-    getParentRoute: () => FreeEducationRoute,
-  } as any)
-const FreeEducationWhyTradeRoute = FreeEducationWhyTradeRouteImport.update({
+const EducationWhatIsForexRoute = EducationWhatIsForexRouteImport.update({
+  id: '/what-is-forex',
+  path: '/what-is-forex',
+  getParentRoute: () => EducationRoute,
+} as any)
+const EducationWhyTradeRoute = EducationWhyTradeRouteImport.update({
   id: '/why-trade',
   path: '/why-trade',
+  getParentRoute: () => EducationRoute,
+} as any)
+const FreeEducationSplatRoute = FreeEducationSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => FreeEducationRoute,
 } as any)
 const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
@@ -100,102 +111,115 @@ const ResourcesTradingToolsRoute = ResourcesTradingToolsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/education': typeof EducationRouteWithChildren
   '/free-education': typeof FreeEducationRouteWithChildren
   '/my-channel': typeof MyChannelRoute
   '/resources': typeof ResourcesRouteWithChildren
-  '/free-education/learning-to-trade': typeof FreeEducationLearningToTradeRoute
-  '/free-education/what-is-forex': typeof FreeEducationWhatIsForexRoute
-  '/free-education/why-trade': typeof FreeEducationWhyTradeRoute
+  '/education/learning-to-trade': typeof EducationLearningToTradeRoute
+  '/education/what-is-forex': typeof EducationWhatIsForexRoute
+  '/education/why-trade': typeof EducationWhyTradeRoute
+  '/free-education/$': typeof FreeEducationSplatRoute
   '/resources/economic-calendar': typeof ResourcesEconomicCalendarRoute
   '/resources/instruments': typeof ResourcesInstrumentsRoute
   '/resources/news': typeof ResourcesNewsRoute
   '/resources/prop-firms': typeof ResourcesPropFirmsRoute
   '/resources/trading-tools': typeof ResourcesTradingToolsRoute
-  '/free-education/': typeof FreeEducationIndexRoute
+  '/education/': typeof EducationIndexRoute
   '/resources/': typeof ResourcesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/free-education': typeof FreeEducationRouteWithChildren
   '/my-channel': typeof MyChannelRoute
-  '/free-education/learning-to-trade': typeof FreeEducationLearningToTradeRoute
-  '/free-education/what-is-forex': typeof FreeEducationWhatIsForexRoute
-  '/free-education/why-trade': typeof FreeEducationWhyTradeRoute
+  '/education/learning-to-trade': typeof EducationLearningToTradeRoute
+  '/education/what-is-forex': typeof EducationWhatIsForexRoute
+  '/education/why-trade': typeof EducationWhyTradeRoute
+  '/free-education/$': typeof FreeEducationSplatRoute
   '/resources/economic-calendar': typeof ResourcesEconomicCalendarRoute
   '/resources/instruments': typeof ResourcesInstrumentsRoute
   '/resources/news': typeof ResourcesNewsRoute
   '/resources/prop-firms': typeof ResourcesPropFirmsRoute
   '/resources/trading-tools': typeof ResourcesTradingToolsRoute
-  '/free-education': typeof FreeEducationIndexRoute
+  '/education': typeof EducationIndexRoute
   '/resources': typeof ResourcesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/education': typeof EducationRouteWithChildren
   '/free-education': typeof FreeEducationRouteWithChildren
   '/my-channel': typeof MyChannelRoute
   '/resources': typeof ResourcesRouteWithChildren
-  '/free-education/learning-to-trade': typeof FreeEducationLearningToTradeRoute
-  '/free-education/what-is-forex': typeof FreeEducationWhatIsForexRoute
-  '/free-education/why-trade': typeof FreeEducationWhyTradeRoute
+  '/education/learning-to-trade': typeof EducationLearningToTradeRoute
+  '/education/what-is-forex': typeof EducationWhatIsForexRoute
+  '/education/why-trade': typeof EducationWhyTradeRoute
+  '/free-education/$': typeof FreeEducationSplatRoute
   '/resources/economic-calendar': typeof ResourcesEconomicCalendarRoute
   '/resources/instruments': typeof ResourcesInstrumentsRoute
   '/resources/news': typeof ResourcesNewsRoute
   '/resources/prop-firms': typeof ResourcesPropFirmsRoute
   '/resources/trading-tools': typeof ResourcesTradingToolsRoute
-  '/free-education/': typeof FreeEducationIndexRoute
+  '/education/': typeof EducationIndexRoute
   '/resources/': typeof ResourcesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/education'
     | '/free-education'
     | '/my-channel'
     | '/resources'
-    | '/free-education/learning-to-trade'
-    | '/free-education/what-is-forex'
-    | '/free-education/why-trade'
+    | '/education/learning-to-trade'
+    | '/education/what-is-forex'
+    | '/education/why-trade'
+    | '/free-education/$'
     | '/resources/economic-calendar'
     | '/resources/instruments'
     | '/resources/news'
     | '/resources/prop-firms'
     | '/resources/trading-tools'
-    | '/free-education/'
+    | '/education/'
     | '/resources/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/free-education'
     | '/my-channel'
-    | '/free-education/learning-to-trade'
-    | '/free-education/what-is-forex'
-    | '/free-education/why-trade'
+    | '/education/learning-to-trade'
+    | '/education/what-is-forex'
+    | '/education/why-trade'
+    | '/free-education/$'
     | '/resources/economic-calendar'
     | '/resources/instruments'
     | '/resources/news'
     | '/resources/prop-firms'
     | '/resources/trading-tools'
-    | '/free-education'
+    | '/education'
     | '/resources'
   id:
     | '__root__'
     | '/'
+    | '/education'
     | '/free-education'
     | '/my-channel'
     | '/resources'
-    | '/free-education/learning-to-trade'
-    | '/free-education/what-is-forex'
-    | '/free-education/why-trade'
+    | '/education/learning-to-trade'
+    | '/education/what-is-forex'
+    | '/education/why-trade'
+    | '/free-education/$'
     | '/resources/economic-calendar'
     | '/resources/instruments'
     | '/resources/news'
     | '/resources/prop-firms'
     | '/resources/trading-tools'
-    | '/free-education/'
+    | '/education/'
     | '/resources/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EducationRoute: typeof EducationRouteWithChildren
   FreeEducationRoute: typeof FreeEducationRouteWithChildren
   MyChannelRoute: typeof MyChannelRoute
   ResourcesRoute: typeof ResourcesRouteWithChildren
@@ -208,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/education': {
+      id: '/education'
+      path: '/education'
+      fullPath: '/education'
+      preLoaderRoute: typeof EducationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/free-education': {
@@ -231,32 +262,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/free-education/': {
-      id: '/free-education/'
+    '/education/': {
+      id: '/education/'
       path: '/'
-      fullPath: '/free-education/'
-      preLoaderRoute: typeof FreeEducationIndexRouteImport
-      parentRoute: typeof FreeEducationRoute
+      fullPath: '/education/'
+      preLoaderRoute: typeof EducationIndexRouteImport
+      parentRoute: typeof EducationRoute
     }
-    '/free-education/learning-to-trade': {
-      id: '/free-education/learning-to-trade'
+    '/education/learning-to-trade': {
+      id: '/education/learning-to-trade'
       path: '/learning-to-trade'
-      fullPath: '/free-education/learning-to-trade'
-      preLoaderRoute: typeof FreeEducationLearningToTradeRouteImport
-      parentRoute: typeof FreeEducationRoute
+      fullPath: '/education/learning-to-trade'
+      preLoaderRoute: typeof EducationLearningToTradeRouteImport
+      parentRoute: typeof EducationRoute
     }
-    '/free-education/what-is-forex': {
-      id: '/free-education/what-is-forex'
+    '/education/what-is-forex': {
+      id: '/education/what-is-forex'
       path: '/what-is-forex'
-      fullPath: '/free-education/what-is-forex'
-      preLoaderRoute: typeof FreeEducationWhatIsForexRouteImport
-      parentRoute: typeof FreeEducationRoute
+      fullPath: '/education/what-is-forex'
+      preLoaderRoute: typeof EducationWhatIsForexRouteImport
+      parentRoute: typeof EducationRoute
     }
-    '/free-education/why-trade': {
-      id: '/free-education/why-trade'
+    '/education/why-trade': {
+      id: '/education/why-trade'
       path: '/why-trade'
-      fullPath: '/free-education/why-trade'
-      preLoaderRoute: typeof FreeEducationWhyTradeRouteImport
+      fullPath: '/education/why-trade'
+      preLoaderRoute: typeof EducationWhyTradeRouteImport
+      parentRoute: typeof EducationRoute
+    }
+    '/free-education/$': {
+      id: '/free-education/$'
+      path: '/$'
+      fullPath: '/free-education/$'
+      preLoaderRoute: typeof FreeEducationSplatRouteImport
       parentRoute: typeof FreeEducationRoute
     }
     '/resources/': {
@@ -304,18 +342,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface EducationRouteChildren {
+  EducationLearningToTradeRoute: typeof EducationLearningToTradeRoute
+  EducationWhatIsForexRoute: typeof EducationWhatIsForexRoute
+  EducationWhyTradeRoute: typeof EducationWhyTradeRoute
+  EducationIndexRoute: typeof EducationIndexRoute
+}
+
+const EducationRouteChildren: EducationRouteChildren = {
+  EducationLearningToTradeRoute: EducationLearningToTradeRoute,
+  EducationWhatIsForexRoute: EducationWhatIsForexRoute,
+  EducationWhyTradeRoute: EducationWhyTradeRoute,
+  EducationIndexRoute: EducationIndexRoute,
+}
+
+const EducationRouteWithChildren = EducationRoute._addFileChildren(
+  EducationRouteChildren,
+)
+
 interface FreeEducationRouteChildren {
-  FreeEducationLearningToTradeRoute: typeof FreeEducationLearningToTradeRoute
-  FreeEducationWhatIsForexRoute: typeof FreeEducationWhatIsForexRoute
-  FreeEducationWhyTradeRoute: typeof FreeEducationWhyTradeRoute
-  FreeEducationIndexRoute: typeof FreeEducationIndexRoute
+  FreeEducationSplatRoute: typeof FreeEducationSplatRoute
 }
 
 const FreeEducationRouteChildren: FreeEducationRouteChildren = {
-  FreeEducationLearningToTradeRoute: FreeEducationLearningToTradeRoute,
-  FreeEducationWhatIsForexRoute: FreeEducationWhatIsForexRoute,
-  FreeEducationWhyTradeRoute: FreeEducationWhyTradeRoute,
-  FreeEducationIndexRoute: FreeEducationIndexRoute,
+  FreeEducationSplatRoute: FreeEducationSplatRoute,
 }
 
 const FreeEducationRouteWithChildren = FreeEducationRoute._addFileChildren(
@@ -346,6 +396,7 @@ const ResourcesRouteWithChildren = ResourcesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EducationRoute: EducationRouteWithChildren,
   FreeEducationRoute: FreeEducationRouteWithChildren,
   MyChannelRoute: MyChannelRoute,
   ResourcesRoute: ResourcesRouteWithChildren,
