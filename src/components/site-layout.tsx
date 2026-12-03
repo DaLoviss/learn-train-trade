@@ -19,7 +19,7 @@ export const NAV: NavItem[] = [
   },
   {
     to: "/free-education",
-    label: "Free Education",
+    label: "Education",
     children: [
       { to: "/free-education/what-is-forex", label: "What is Forex" },
       { to: "/free-education/learning-to-trade", label: "Learning To Trade" },
